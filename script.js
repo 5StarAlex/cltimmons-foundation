@@ -212,8 +212,8 @@ const officerProfiles = {
     role: "Legacy Members",
     name: "Khirsten Timmons & Khila Timmons",
     photos: [
-      { src: "assets/Khristen.jpeg", alt: "Khirsten Timmons", position: "50% 38%" },
-      { src: "assets/Khila.JPG", alt: "Khila Timmons", position: "50% 34%" }
+      { src: "assets/Khristen.jpeg", alt: "Khirsten Timmons", label: "Khirsten Timmons" },
+      { src: "assets/Khila.JPG", alt: "Khila Timmons", label: "Khila Timmons" }
     ],
     email: "admin@cltimmons.org",
     contactUrl: "officer-contact.html?person=legacy-members",
@@ -225,7 +225,10 @@ const officerProfiles = {
 const officerTabs = document.querySelectorAll(".officer-tab");
 const officerFeature = document.querySelector(".officer-feature");
 const officerPhoto = document.getElementById("officerPhoto");
+const officerPhotoLabel = document.getElementById("officerPhotoLabel");
+const officerPhotoSecondaryFrame = document.getElementById("officerPhotoSecondaryFrame");
 const officerPhotoSecondary = document.getElementById("officerPhotoSecondary");
+const officerPhotoSecondaryLabel = document.getElementById("officerPhotoSecondaryLabel");
 const officerRole = document.getElementById("officerRole");
 const officerName = document.getElementById("officerName");
 const officerBio = document.getElementById("officerBio");
@@ -251,22 +254,32 @@ function renderOfficerProfile(profile) {
     const [primary, secondary] = profile.photos;
     officerPhoto.src = primary.src;
     officerPhoto.alt = primary.alt;
-    officerPhoto.style.objectPosition = primary.position || "";
+    officerPhoto.style.objectPosition = "";
+    if (officerPhotoLabel) {
+      officerPhotoLabel.textContent = primary.label || primary.alt;
+      officerPhotoLabel.hidden = false;
+    }
     if (officerPhotoSecondary && secondary) {
       officerPhotoSecondary.src = secondary.src;
       officerPhotoSecondary.alt = secondary.alt;
-      officerPhotoSecondary.style.objectPosition = secondary.position || "";
-      officerPhotoSecondary.hidden = false;
+      officerPhotoSecondary.style.objectPosition = "";
+      if (officerPhotoSecondaryLabel) officerPhotoSecondaryLabel.textContent = secondary.label || secondary.alt;
+      if (officerPhotoSecondaryFrame) officerPhotoSecondaryFrame.hidden = false;
     }
   } else if (!profile.noPhoto) {
     officerPhoto.src = profile.photo;
     officerPhoto.alt = profile.alt;
     officerPhoto.style.objectPosition = profile.photoPosition || "";
+    if (officerPhotoLabel) {
+      officerPhotoLabel.hidden = true;
+      officerPhotoLabel.textContent = "";
+    }
     if (officerPhotoSecondary) {
-      officerPhotoSecondary.hidden = true;
       officerPhotoSecondary.removeAttribute("src");
       officerPhotoSecondary.alt = "";
     }
+    if (officerPhotoSecondaryFrame) officerPhotoSecondaryFrame.hidden = true;
+    if (officerPhotoSecondaryLabel) officerPhotoSecondaryLabel.textContent = "";
   }
   officerRole.textContent = profile.role;
   officerName.textContent = profile.name;
