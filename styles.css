@@ -2760,7 +2760,6 @@ body.modal-open {
 .care-crates-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
 .care-crates-gallery figure { margin: 0; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 12px 30px rgba(67, 24, 12, .12); }
 .care-crates-gallery img { display: block; width: 100%; height: 330px; object-fit: cover; }
-.care-crates-gallery figcaption { padding: 12px 15px; color: var(--muted); font-size: 14px; font-weight: 700; }
 .community-post-embed { max-width: 760px; margin: 44px auto 0; padding: clamp(24px, 4vw, 40px); text-align: center; background: #fff; border: 1px solid rgba(184, 133, 54, .3); border-radius: 8px; box-shadow: var(--shadow); }
 .community-post-embed h3 { margin: 0 auto 24px; max-width: 620px; color: var(--ink); font: 600 clamp(28px, 3.5vw, 42px)/1.08 var(--serif); }
 .facebook-post-frame { width: min(100%, 500px); margin: 0 auto; overflow: hidden; }
