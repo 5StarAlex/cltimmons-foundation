@@ -71,85 +71,6 @@ document.querySelectorAll(".site-nav a").forEach((link) => {
   }
 });
 
-const posterModal = document.querySelector("[data-poster-modal]");
-const posterModalClose = document.querySelector("[data-poster-modal-close]");
-const flyerFrame = document.querySelector("[data-flyer-frame]");
-const flyerLink = document.querySelector("[data-flyer-link]");
-const flyerCounter = document.querySelector("[data-flyer-counter]");
-const flyerPrevious = document.querySelector("[data-flyer-prev]");
-const flyerNext = document.querySelector("[data-flyer-next]");
-const popupFlyers = [
-  {
-    title: "Cathy's Closet Community Store flyer",
-    src: "assets/cathys-closet-community-store-flyer.pdf",
-    embedSrc: "assets/cathys-closet-community-store-flyer.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
-  },
-  {
-    title: "Cathy's Closet support needed flyer",
-    src: "assets/cathys-closet-support-needed-flyer.pdf",
-    embedSrc: "assets/cathys-closet-support-needed-flyer.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
-  }
-];
-let activeFlyerIndex = 0;
-
-function renderFlyer(index) {
-  if (!flyerFrame || !flyerLink || !flyerCounter) return;
-
-  activeFlyerIndex = (index + popupFlyers.length) % popupFlyers.length;
-  const flyer = popupFlyers[activeFlyerIndex];
-  flyerFrame.src = flyer.embedSrc;
-  flyerFrame.title = flyer.title;
-  flyerLink.href = flyer.src;
-  flyerCounter.textContent = `${activeFlyerIndex + 1} of ${popupFlyers.length}`;
-}
-
-function openPosterModal() {
-  if (!posterModal) return;
-
-  renderFlyer(activeFlyerIndex);
-  posterModal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("modal-open");
-  window.requestAnimationFrame(() => {
-    posterModal.classList.add("is-visible");
-  });
-}
-
-function closePosterModal() {
-  if (!posterModal) return;
-
-  posterModal.classList.remove("is-visible");
-  posterModal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("modal-open");
-}
-
-if (posterModal) {
-  window.addEventListener("load", () => {
-    window.setTimeout(openPosterModal, 260);
-  });
-
-  posterModal.addEventListener("click", (event) => {
-    if (event.target === posterModal) {
-      closePosterModal();
-    }
-  });
-}
-
-if (posterModalClose) {
-  posterModalClose.addEventListener("click", closePosterModal);
-}
-
-if (flyerPrevious) {
-  flyerPrevious.addEventListener("click", () => {
-    renderFlyer(activeFlyerIndex - 1);
-  });
-}
-
-if (flyerNext) {
-  flyerNext.addEventListener("click", () => {
-    renderFlyer(activeFlyerIndex + 1);
-  });
-}
-
 const officerProfiles = {
   founder: {
     role: "Board Chair & President",
@@ -290,7 +211,10 @@ const officerProfiles = {
   "legacy-members": {
     role: "Legacy Members",
     name: "Khirsten Timmons & Khila Timmons",
-    noPhoto: true,
+    photos: [
+      { src: "assets/Khristen.jpeg", alt: "Khirsten Timmons", position: "50% 38%" },
+      { src: "assets/Khila.JPG", alt: "Khila Timmons", position: "50% 34%" }
+    ],
     email: "admin@cltimmons.org",
     contactUrl: "officer-contact.html?person=legacy-members",
     bio: "Khirsten Timmons serves as Vice President of the Legacy Council, carrying forward the service values she learned from her mother, Cathy Lance-Timmons, through advocacy, education, mental health, and community support.\n\nKhila Timmons serves as a Legacy Council member and is pursuing a Bachelor of Science in Biology with a minor in Sociology at Francis Marion University. Her work reflects a commitment to community well-being, service, and lasting impact.",
@@ -301,6 +225,7 @@ const officerProfiles = {
 const officerTabs = document.querySelectorAll(".officer-tab");
 const officerFeature = document.querySelector(".officer-feature");
 const officerPhoto = document.getElementById("officerPhoto");
+const officerPhotoSecondary = document.getElementById("officerPhotoSecondary");
 const officerRole = document.getElementById("officerRole");
 const officerName = document.getElementById("officerName");
 const officerBio = document.getElementById("officerBio");
@@ -320,11 +245,28 @@ function renderOfficerProfile(profile) {
   activeOfficerProfile = profile;
   if (officerFeature) {
     officerFeature.classList.toggle("no-photo", Boolean(profile.noPhoto));
+    officerFeature.classList.toggle("dual-photo", Boolean(profile.photos?.length === 2));
   }
-  if (!profile.noPhoto) {
+  if (profile.photos?.length) {
+    const [primary, secondary] = profile.photos;
+    officerPhoto.src = primary.src;
+    officerPhoto.alt = primary.alt;
+    officerPhoto.style.objectPosition = primary.position || "";
+    if (officerPhotoSecondary && secondary) {
+      officerPhotoSecondary.src = secondary.src;
+      officerPhotoSecondary.alt = secondary.alt;
+      officerPhotoSecondary.style.objectPosition = secondary.position || "";
+      officerPhotoSecondary.hidden = false;
+    }
+  } else if (!profile.noPhoto) {
     officerPhoto.src = profile.photo;
     officerPhoto.alt = profile.alt;
     officerPhoto.style.objectPosition = profile.photoPosition || "";
+    if (officerPhotoSecondary) {
+      officerPhotoSecondary.hidden = true;
+      officerPhotoSecondary.removeAttribute("src");
+      officerPhotoSecondary.alt = "";
+    }
   }
   officerRole.textContent = profile.role;
   officerName.textContent = profile.name;
@@ -390,10 +332,6 @@ if (bioModal) {
 }
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && posterModal && posterModal.getAttribute("aria-hidden") === "false") {
-    closePosterModal();
-  }
-
   if (event.key === "Escape" && bioModal && bioModal.getAttribute("aria-hidden") === "false") {
     closeBioModal();
   }

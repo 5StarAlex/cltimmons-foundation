@@ -352,8 +352,11 @@ a {
 
 .poster-modal-panel {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(92vw, 860px);
-  max-height: min(88vh, 920px);
+  max-height: min(88dvh, 920px);
+  overflow: hidden;
   padding: clamp(10px, 1.6vw, 16px);
   background:
     linear-gradient(135deg, rgba(255, 250, 242, 0.98), rgba(246, 234, 219, 0.98));
@@ -395,6 +398,7 @@ a {
 
 .poster-frame {
   overflow: hidden;
+  min-height: 0;
   height: min(68vh, 760px);
   background: #fffaf2;
   border: 1px solid rgba(107, 16, 11, 0.16);
@@ -410,7 +414,9 @@ a {
 }
 
 .poster-image-frame {
+  flex: 1 1 auto;
   height: min(68vh, 760px);
+  min-height: 0;
   display: grid;
   place-items: center;
   background: #f8f1e7;
@@ -1543,6 +1549,21 @@ a {
   object-position: 52% 28%;
 }
 
+.officer-feature.dual-photo .officer-photo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 470px;
+  padding: 8px;
+  border-width: 2px;
+}
+
+.officer-feature.dual-photo .officer-photo img {
+  height: 454px;
+  min-height: 454px;
+  border-radius: 4px;
+}
+
 .officer-feature.no-photo {
   grid-template-columns: minmax(0, 820px);
   justify-content: center;
@@ -2366,11 +2387,13 @@ body.modal-open {
 
 @media (max-width: 560px) {
   .poster-modal {
-    padding: 18px;
+    padding: 12px;
   }
 
   .poster-modal-panel {
-    width: min(94vw, 620px);
+    width: min(calc(100vw - 24px), 620px);
+    max-height: 94dvh;
+    padding: 8px;
   }
 
   .poster-modal-close {
@@ -2391,12 +2414,39 @@ body.modal-open {
   }
 
   .poster-frame {
-    height: min(62vh, 560px);
+    height: auto;
+    max-height: 62dvh;
   }
 
   .poster-modal-heading {
     display: block;
+    flex: 0 0 auto;
     padding-right: 52px;
+  }
+
+  .poster-modal-heading h2 {
+    font-size: clamp(25px, 8vw, 34px);
+  }
+
+  .poster-modal-actions {
+    flex: 0 0 auto;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 2px 2px;
+  }
+
+  .poster-modal-actions span {
+    width: 100%;
+    text-align: center;
+  }
+
+  .poster-modal-actions .compact-action {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+    padding-inline: 10px;
+    text-align: center;
   }
 
   .flyer-preview {
@@ -2665,6 +2715,23 @@ body.modal-open {
 .community-impact-photo { margin: 0; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: var(--shadow); }
 .community-impact-photo img { display: block; width: 100%; min-height: 560px; object-fit: cover; }
 .community-impact-photo figcaption { padding: 12px 16px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.care-crates-event { background: #fffaf2; }
+.event-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
+.event-heading h2 { margin-bottom: 0; }
+.event-heading .lead { max-width: 520px; margin: 0; text-align: right; }
+.care-crates-feature { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr); gap: clamp(34px, 5vw, 70px); align-items: center; }
+.care-crates-hero { min-height: 560px; margin: 0; overflow: hidden; border-radius: 8px; background: #f1e7d8; box-shadow: var(--shadow); }
+.care-crates-hero img { display: block; width: 100%; height: 560px; object-fit: cover; object-position: center 42%; }
+.care-crates-story h3 { margin: 0 0 18px; color: var(--ink); font: 600 clamp(34px, 4vw, 52px)/1.02 var(--serif); }
+.care-crates-story p:not(.eyebrow) { color: #3e2b26; font-size: 18px; line-height: 1.72; }
+.care-crates-gallery { display: grid; grid-template-columns: 1.15fr 1.15fr .7fr; gap: 18px; margin-top: 28px; }
+.care-crates-gallery figure { margin: 0; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 12px 30px rgba(67, 24, 12, .12); }
+.care-crates-gallery img { display: block; width: 100%; height: 330px; object-fit: cover; }
+.care-crates-gallery .care-crates-flyer img { object-fit: contain; background: #f8f1e7; }
+.care-crates-gallery figcaption { padding: 12px 15px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.community-quote { max-width: 920px; margin: 42px auto 0; padding: 34px 40px; color: #fffaf4; background: var(--burgundy); border-left: 6px solid var(--gold); box-shadow: var(--shadow); }
+.community-quote p { margin: 0 0 16px; font: 600 clamp(25px, 3vw, 36px)/1.28 var(--serif); }
+.community-quote cite { color: #f0c875; font-size: 14px; font-style: normal; font-weight: 800; }
 .program-photo-story { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(380px, .75fr); min-height: 600px; background: var(--burgundy-deep); color: #fffaf3; }
 .program-photo-story > img { width: 100%; height: 100%; min-height: 600px; object-fit: cover; }
 .program-photo-story > div { align-self: center; padding: clamp(48px, 6vw, 90px); }
@@ -2698,8 +2765,13 @@ body.modal-open {
   .closet-gallery { grid-template-columns: 1fr 1fr; }
   .impact-letter-visual { position: static; }
   .event-metric-grid { grid-template-columns: 1fr 1fr; }
-  .home-impact-story, .community-impact-layout, .program-photo-story { grid-template-columns: 1fr; }
+  .home-impact-story, .community-impact-layout, .program-photo-story, .care-crates-feature { grid-template-columns: 1fr; }
   .community-impact-photo img, .program-photo-story > img { min-height: 430px; }
+  .event-heading { align-items: start; flex-direction: column; }
+  .event-heading .lead { text-align: left; }
+  .care-crates-gallery { grid-template-columns: 1fr 1fr; }
+  .care-crates-gallery .care-crates-flyer { grid-column: 1 / -1; }
+  .care-crates-gallery .care-crates-flyer img { height: 520px; }
 }
 @media (max-width: 600px) {
   .event-stat-layout, .closet-gallery, .event-metric-grid { grid-template-columns: 1fr; }
@@ -2708,4 +2780,11 @@ body.modal-open {
   .event-stat-photo { grid-column: auto; }
   .impact-letter-numbers { grid-template-columns: 1fr; }
   .impact-letter-numbers span + span { border-left: 0; border-top: 1px solid var(--line); }
+  .care-crates-hero, .care-crates-hero img { min-height: 360px; height: 360px; }
+  .care-crates-gallery { grid-template-columns: 1fr; }
+  .care-crates-gallery .care-crates-flyer { grid-column: auto; }
+  .care-crates-gallery img, .care-crates-gallery .care-crates-flyer img { height: 360px; }
+  .community-quote { padding: 26px 24px; }
+  .officer-feature.dual-photo .officer-photo { grid-template-columns: 1fr 1fr; min-height: 320px; }
+  .officer-feature.dual-photo .officer-photo img { min-height: 310px; height: 310px; }
 }
