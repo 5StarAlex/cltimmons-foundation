@@ -212,8 +212,8 @@ const officerProfiles = {
     role: "Legacy Members",
     name: "Khirsten Timmons & Khila Timmons",
     photos: [
-      { src: "assets/Khristen.jpeg", alt: "Khirsten Timmons", label: "Khirsten Timmons" },
-      { src: "assets/Khila.JPG", alt: "Khila Timmons", label: "Khila Timmons" }
+      { src: "assets/Khristen.jpeg", alt: "Khirsten Timmons", label: "Khirsten Timmons", position: "center bottom" },
+      { src: "assets/Khila.JPG", alt: "Khila Timmons", label: "Khila Timmons", position: "center center" }
     ],
     email: "admin@cltimmons.org",
     contactUrl: "officer-contact.html?person=legacy-members",
@@ -254,7 +254,7 @@ function renderOfficerProfile(profile) {
     const [primary, secondary] = profile.photos;
     officerPhoto.src = primary.src;
     officerPhoto.alt = primary.alt;
-    officerPhoto.style.objectPosition = "";
+    officerPhoto.style.objectPosition = primary.position || "center";
     if (officerPhotoLabel) {
       officerPhotoLabel.textContent = primary.label || primary.alt;
       officerPhotoLabel.hidden = false;
@@ -262,7 +262,7 @@ function renderOfficerProfile(profile) {
     if (officerPhotoSecondary && secondary) {
       officerPhotoSecondary.src = secondary.src;
       officerPhotoSecondary.alt = secondary.alt;
-      officerPhotoSecondary.style.objectPosition = "";
+      officerPhotoSecondary.style.objectPosition = secondary.position || "center";
       if (officerPhotoSecondaryLabel) officerPhotoSecondaryLabel.textContent = secondary.label || secondary.alt;
       if (officerPhotoSecondaryFrame) officerPhotoSecondaryFrame.hidden = false;
     }
